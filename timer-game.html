@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>تحدي العداد</title>
+
+<style>
+
+body{
+background:#111;
+color:white;
+font-family:Arial;
+text-align:center;
+margin-top:120px;
+overflow:hidden;
+}
+
+#timer{
+font-size:60px;
+margin:30px;
+}
+
+button{
+padding:15px 25px;
+font-size:18px;
+cursor:pointer;
+}
+
+footer{
+position:fixed;
+bottom:10px;
+width:100%;
+}
+
+.money{
+position:absolute;
+font-size:32px;
+animation:fall 8s linear;
+}
+
+@keyframes fall{
+
+0%{
+top:-50px;
+transform:rotate(0deg);
+}
+
+100%{
+top:120vh;
+transform:rotate(360deg);
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>⏱️ تحدي العداد</h1>
+<p>أوقف العداد عند 3.00 لتحصل على عيديتك</p>
+
+<div id="timer">0.00</div>
+
+<button onclick="stop()">إيقاف</button>
+
+<h2 id="msg"></h2>
+
+<footer>صنعته رهف</footer>
+
+<script>
+
+let time=0;
+let timer=document.getElementById("timer");
+
+let interval=setInterval(function(){
+
+time+=0.01;
+timer.innerHTML=time.toFixed(2);
+
+},10);
+
+
+function stop(){
+
+clearInterval(interval);
+
+if(Math.abs(time-3)<0.15){
+
+document.getElementById("msg").innerHTML="🎉 ممتاز! ربحت العيدية";
+
+for(let i=0;i<120;i++){
+
+let m=document.createElement("div");
+m.className="money";
+m.innerHTML="💰";
+
+m.style.left=Math.random()*window.innerWidth+"px";
+m.style.animationDelay=Math.random()*4+"s";
+
+document.body.appendChild(m);
+
+}
+
+}
+
+else{
+
+document.getElementById("msg").innerHTML="😅 قريب! حاول مرة أخرى";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
